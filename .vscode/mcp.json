@@ -1,0 +1,84 @@
+{
+  "servers": {
+   "atlassian-mcp-server": {
+     "type": "http",
+     "url": "https://mcp.atlassian.com/v1/sse"
+   },
+   "fetch": {
+     "args": [
+       "mcp-server-fetch"
+     ],
+     "command": "uvx",
+     "disabled": false,
+     "timeout": 60000,
+     "autoApprove": [
+       "fetch"
+     ]
+   },
+   "memory": {
+     "args": [
+       "-y",
+       "@modelcontextprotocol/server-memory"
+     ],
+     "command": "npx"
+   },
+   "playwright": {
+     "args": [
+       "@playwright/mcp@latest"
+     ],
+     "command": "npx",
+     "autoApprove": [
+       "browser_navigate"
+     ]
+   },
+   "think-mcp": {
+     "args": [
+       "think-mcp"
+     ],
+     "command": "uvx",
+     "enabled": true,
+     "autoApprove": [
+       "think"
+     ]
+   },
+   "time": {
+     "args": [
+       "mcp-server-time"
+     ],
+     "command": "uvx"
+   },
+   "aws-mcp": {
+     "command": "uvx",
+     "timeout": 100000,
+     "transport": "stdio",
+     "env": {
+       "AWS_PROFILE": "${AWS_PROFILE}",
+       "AWS_REGION": "${AWS_REGION}"
+     },
+     "args": [
+       "mcp-proxy-for-aws@latest",
+       "https://aws-mcp.us-east-1.api.aws/mcp",
+       "--metadata",
+       "AWS_REGION=${AWS_REGION}"
+     ],
+     "autoApprove": [
+       "aws___suggest_aws_commands",
+       "aws___call_aws"
+     ]
+   },
+   "github": {
+     "type": "http",
+     "url": "https://api.githubcopilot.com/mcp/",
+     "headers": {
+       "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
+     },
+     "autoApprove": [
+       "pull_request_read",
+       "add_reply_to_pull_request_comment",
+       "get_me",
+       "list_pull_requests",
+       "get_file_contents"
+     ]
+   }
+  }
+}

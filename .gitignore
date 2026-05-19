@@ -1,0 +1,111 @@
+# Git Ignore - Sensitive Files
+
+# Environment Variables - NEVER COMMIT
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.staging
+
+# OS Files
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+.vscode/settings.json
+
+# IDE
+.idea/
+*.iml
+*.log
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# Generated Documentation (local builds only)
+aidlc-docs/  # Generated during workflow execution
+
+# Terminal History
+.zsh_history
+.bash_history
+.history
+
+# Credentials and Secrets (never commit!)
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+secrets.json
+credentials.json
+
+# AWS Credentials
+~/.aws/credentials  # Never commit
+AWS_CREDENTIALS*
+
+# GitHub Tokens (if accidentally set locally)
+*GITHUB_PERSONAL_ACCESS_TOKEN*
+*GITHUB_TOKEN*
+
+# API Keys (all variants)
+*API_KEY*
+*SECRET_KEY*
+*SECRET*
+*PASSWORD*
+*TOKEN*
+
+# Dependency Lock Files (optional - uncomment if needed)
+# package-lock.json
+# poetry.lock
+# Pipfile.lock
+
+# IDE Temporary Files
+.vscode/*.log
+.vscode/history/**
+.vscode/settings.json
+
+# Temporary Files
+temp/
+tmp/
+*.tmp
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Testing Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+*.pyc
+*.pyo
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
